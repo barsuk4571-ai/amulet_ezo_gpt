@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Амулет_Эзо — магия воска, таро и свечи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #07110f;
+      --deep: #0d1916;
+      --card: #1b2a24;
+      --soft: #536451;
+      --text: #e9e2d5;
+      --muted: #b4b1a7;
+      --line: rgba(233, 226, 213, 0.08);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(93, 112, 87, 0.12), transparent 35%),
+        radial-gradient(circle at bottom, rgba(120, 97, 57, 0.08), transparent 35%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: min(1400px, 92%);
+      margin: 0 auto;
+      padding: 30px 0 80px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    
+
+    .card {
+      background: linear-gradient(180deg, rgba(35, 52, 45, 0.95), rgba(18, 31, 27, 0.96));
+      border: 1px solid var(--line);
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+      min-height: 240px;
+    }
+
+    
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255,255,255,0.03);
+      pointer-events: none;
+    }
+
+    .hero {
+      grid-column: span 12;
+      min-height: 720px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(rgba(5,10,8,0.12), rgba(5,10,8,0.18)),
+        url('https://i.ibb.co/g024NCk/about-candles.jpg');
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(54px, 8vw, 112px);
+      line-height: 0.92;
+      font-weight: 400;
+      letter-spacing: -2px;
+      max-width: 780px;
+      
+    }
+
+    .hero h1,
+    .hero p,
+    .hero-bottom span {
+      text-shadow: 0 2px 14px rgba(0,0,0,0.55);
+    }
+
+    .hero p {
+      max-width: 360px;
+      color: #f0ebe1;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+    }
+
+    .hero-bottom span {
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4vw, 62px);
+      line-height: 0.95;
+      font-weight: 400;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    p {
+      line-height: 1.8;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .services {
+      grid-column: span 7;
+    }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .service-item {
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 20px;
+      background: rgba(255,255,255,0.02);
+      
+    }
+
+    
+
+    .service-item strong {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .about {
+      grid-column: span 5;
+      background:
+        linear-gradient(rgba(18,31,27,0.55), rgba(18,31,27,0.72)),
+        url('https://i.ibb.co/g024NCk/about-candles.jpg');
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    
+
+    
+
+    .rituals {
+      grid-column: span 4;
+    }
+
+    .tarot {
+      grid-column: span 4;
+    }
+
+    .wax {
+      grid-column: span 4;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 18px;
+    }
+
+    ul li {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .knowledge {
+      grid-column: span 8;
+    }
+
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .knowledge-box {
+      padding: 22px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      
+    }
+
+    
+
+    .knowledge-box span {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d7ccb4;
+    }
+
+    .quote {
+      grid-column: span 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(9,16,14,0.84), rgba(9,16,14,0.92)),
+        url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1200&auto=format&fit=crop') center/cover;
+    }
+
+    .quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      line-height: 1.15;
+      color: var(--text);
+      max-width: 360px;
+    }
+
+    .contacts {
+      grid-column: span 12;
+      text-align: center;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .contacts a {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 14px 26px;
+      transition: 0.3s ease;
+      letter-spacing: 1px;
+    }
+
+    .contacts a:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+    }
+
+    .small-text {
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d2c4a3;
+    }
+
+    @media (max-width: 980px) {
+      .services,
+      .about,
+      .rituals,
+      .tarot,
+      .wax,
+      .knowledge,
+      .quote {
+        grid-column: span 12;
+      }
+
+      .hero {
+        min-height: 620px;
+      }
+
+      .hero-top,
+      .hero-bottom {
+        flex-direction: column;
+      }
+
+      .service-list,
+      .knowledge-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 24px;
+      }
+
+      .hero h1 {
+        font-size: 58px;
+      }
+
+      h2 {
+        font-size: 42px;
+      }
+
+      .quote p {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="grid">
+
+      <div class="card hero">
+        <div class="hero-top">
+          <h1>
+            МАГИЯ<br>
+            ВОСКА
+          </h1>
+
+          <p>
+            Я - Юлия, мастер свечной магии
+            5 лет создаю свечи, ритуалы и практики, помогающие мягко
+            очищать пространство, энергетику человека, усиливать намерение и находить внутреннюю опору.
+          </p>
+        </div>
+
+        <div class="hero-bottom">
+          <span>Свечи • Таро • Воск • Руны</span>
+          <span>Природная магия без страха и давления</span>
+        </div>
+      </div>
+
+      <div class="card services">
+        <div class="small-text">Услуги</div>
+        <h2>Чем я помогаю</h2>
+
+        <p>
+          Работаю бережно и спокойно, с вниманием к ситуации человека и его состоянию. 
+          Создаю магические свечи, провожу свечные чистки, делаю восковые отливки и помогаю людям мягко выходить из тяжёлых состояний.
+        </p>
+
+        <div class="service-list">
+          <div class="service-item">
+            <strong>Магические свечи</strong>
+            Свечи на любовь, деньги, удачу, защиту, очищение и восстановление энергии.
+          </div>
+
+          <div class="service-item">
+            <strong>Расклады Таро</strong>
+            Расклады на картах Таро, в том числе на отношения, чувства, скрытые мотивы и перспективы пары.
+          </div>
+
+          <div class="service-item">
+            <strong>Диагностика негатива</strong>
+            Просмотр энергетического состояния и причин повторяющихся проблем.
+          </div>
+
+          <div class="service-item">
+            <strong>Восковые отливки</strong>
+            Древняя техника ладования воском человека - мягкая чистка человека, работа с деструктивными воздействиями и энергетическим фоном.
+          </div>
+        </div>
+      </div>
+
+      <div class="card about">
+        <div>
+          <div class="small-text">Обо мне</div>
+          <h3>Магия через природные материалы</h3>
+
+          <p>
+            В своей практике я использую натуральный пчелиный воск,
+            травы, масла, древние заговоры и силу намерения.
+            В моей работе нет театральности — только внимание к человеку и его пути.
+          </p>
+        </div>
+      </div>
+
+      
+
+<div class="card rituals">
+        <div class="small-text">Свечная магия</div>
+        <h3>Свечи</h3>
+
+        <ul>
+          <li>Свечи для любви и гармонии в отношениях</li>
+          <li>Свечи на финансовый поток и удачу</li>
+          <li>Очищающие и защитные свечи</li>
+          <li>Индивидуальные свечи под запрос</li>
+        </ul>
+      </div>
+
+      <div class="card tarot">
+        <div class="small-text">Таро Манара</div>
+        <h3>Расклады</h3>
+
+        <ul>
+          <li>Что чувствует партнёр</li>
+          <li>Почему отношения зашли в тупик</li>
+          <li>Перспектива союза</li>
+          <li>Причины проблем в отношениях с партнером</li>
+        </ul>
+      </div>
+
+      <div class="card wax">
+        <div class="small-text">Очищение</div>
+        <h3>Практики с воском</h3>
+
+        <ul>
+          <li>Свечные отжиги</li>
+          <li>Восковые отливки</li>
+          <li>Снятие тяжёлого энергетического состояния</li>
+          <li>Постановка защиты после чистки</li>
+        </ul>
+      </div>
+
+      <div class="card knowledge">
+        <div class="small-text">Контент и блог</div>
+        <h2>О чём я рассказываю</h2>
+
+        <div class="knowledge-grid">
+          <div class="knowledge-box">
+            
+            Как использовать свечи для усиления намерения и внутренней концентрации.
+          </div>
+
+          <div class="knowledge-box">
+            
+            Какие травы, ароматы и масла подходят для разных жизненных ситуаций.
+          </div>
+
+          <div class="knowledge-box">
+            
+            Как натуральные камни помогают удерживать состояние и намерение.
+          </div>
+        </div>
+      </div>
+
+      <div class="card quote">
+        <p>
+          «Огонь свечи освещает — остальное выбираешь ты»
+        </p>
+      </div>
+
+      <div class="card contacts">
+        <div class="small-text">Магазин и связь</div>
+        <h2>Амулет_Эзо — пространство воска и трав</h2>
+
+
+        <p>
+          Здесь можно купить восковые свечи,травы, браслеты из натуральных камней, заказать расклад Таро, диагностику негатива,
+          восковые отливки и свечные отжиги.
+        </p>
+
+        <div style="max-width:700px; margin-top:10px; line-height:2; color:#e9e2d5; font-size:16px;">
+          ✨ <strong>Уфа, проспект Октября, 52</strong><br>
+          вход возле 6-го подъезда, вывеска «Эзотерические товары»
+          <br><br>
+
+          Пн–Пт: 10:00 — 19:00<br>
+          Суббота: 10:00 — 18:00<br>
+          Воскресенье: 11:00 — 17:00
+          <br><br>
+
+          📞 +7 (927) 960-73-97
+        </div>
+
+        <a href="https://t.me/amulet_ezo" target="_blank" style="margin-top:10px; display:inline-block;">
+          Написать мне
+        </a>
+
+        <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-top:10px;">
+          <a href="https://t.me/amulet_ezo" target="_blank">Telegram</a>
+          <a href="https://vk.com/amulet_ezo_ufa" target="_blank">ВКонтакте</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</body>
+</html>
